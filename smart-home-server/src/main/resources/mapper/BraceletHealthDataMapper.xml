@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smarthome.server.mapper.DeviceSceneMapper">
+    <!-- 自定义查询：根据触发类型查询场景 -->
+    <select id="selectByTriggerType" resultType="com.smarthome.pojo.entity.DeviceScene">
+        SELECT * FROM t_device_scene
+        WHERE trigger_type = #{triggerType}
+          AND is_deleted = 0
+          AND status = 1
+    </select>
+</mapper>
